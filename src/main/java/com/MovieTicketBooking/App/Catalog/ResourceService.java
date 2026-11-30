@@ -47,7 +47,7 @@ public class ResourceService {
     public ResourceResponse update(UUID id,ResourceRequest req){
         Resources r=find(id);
         UUID oldLayoutId=r.getLayout()==null?null:r.getLayout().getId();
-        if(!Objects.equals(oldLayoutId,req.layoutId()) && sessionRepo.existsByResource_id(id)){
+        if(!Objects.equals(oldLayoutId,req.layoutId()) && sessionRepo.existsByResource_Id(id)){
             throw new ResponseStatusException(HttpStatus.CONFLICT,
             "This bus/screen already has scheduled sessions, so its seat layout can't be changed.");
         }

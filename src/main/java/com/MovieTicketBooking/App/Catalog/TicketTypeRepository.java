@@ -6,5 +6,5 @@ import java.util.List;
 import java.util.UUID;
 
 public interface TicketTypeRepository extends JpaRepository<TicketTypes, UUID> {
-    List<TicketTypeRepository>findBySessionId(UUID sessionId);
+    List<TicketTypes>findBySessionId(UUID sessionId);
 }

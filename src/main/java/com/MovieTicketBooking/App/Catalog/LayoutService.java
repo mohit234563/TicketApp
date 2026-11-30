@@ -50,7 +50,7 @@ public class LayoutService {
     @Transactional
     public LayoutResponse update(UUID id,LayoutRequest req){
         Layouts l=find(id);
-        if(sessionRepo.existsByResource_layout_id(id)){
+        if(sessionRepo.existsByResource_Layout_Id(id)){
             throw new ResponseStatusException(HttpStatus.CONFLICT,"This layout is used by scheduled trips or shows. Clone it and edit the copy instead.");
         }
         l.setName(req.name().trim());
