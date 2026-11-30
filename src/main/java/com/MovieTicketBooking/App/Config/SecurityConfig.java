@@ -37,13 +37,10 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)     // safe: no cookies/sessions, tokens only
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(a -> a
-                        .requestMatchers("/api/auth/admin/login", "/api/auth/staff/login").permitAll()
-                        .requestMatchers("/actuator/health").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/public/**").permitAll()   // customer browsing, later
+                        .requestMatchers("/api/auth/**","/api/public/**").permitAll()
+                        .requestMatchers("/api/customer/**").hasRole("CUSTOMER")
+                        .requestMatchers("/api/tenant/**").hasAnyRole("TENANT_OWNER","TENANT_MANAGER","TENANT_BOX_OFFICE","TENANT_FINANCE")
                         .requestMatchers("/api/admin/**").hasRole("PLATFORM_ADMIN")
-                        .requestMatchers("/api/tenant/**").hasAnyRole(
-                                "TENANT_OWNER", "TENANT_MANAGER", "TENANT_BOX_OFFICE",
-                                "TENANT_SCANNER", "TENANT_FINANCE")
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(converter)));
         return http.build();
