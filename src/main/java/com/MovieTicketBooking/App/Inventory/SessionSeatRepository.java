@@ -70,4 +70,9 @@ public interface SessionSeatRepository extends JpaRepository<SessionSeats,Sessio
         where status='held' AND hold_expires_at<now()
 """)
     int releaseExpired();
+    @Query("select count(s) from SessionSeats s where s.id.sessionId = :sessionId and s.status = :status")
+    long countByStatus(@Param("sessionId") UUID sessionId, @Param("status") SeatStatus status);
+
+    @Query("select min(s.price) from SessionSeats s where s.id.sessionId = :sessionId")
+    Long minPrice(@Param("sessionId") UUID sessionId);
 }
