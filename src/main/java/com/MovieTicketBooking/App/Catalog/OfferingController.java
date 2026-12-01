@@ -27,6 +27,7 @@ public class OfferingController {
     public OfferingResponse create(@RequestBody OfferingRequest req){
         return service.create(req);
     }
+
     @PutMapping("/{id}")
     public OfferingResponse update(@PathVariable UUID id,@RequestBody OfferingRequest req){
         return service.update(id,req);

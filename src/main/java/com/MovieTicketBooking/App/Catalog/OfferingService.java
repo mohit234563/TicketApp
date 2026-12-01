@@ -55,6 +55,7 @@ public class OfferingService {
         validateStops(cat,stops);
         apply(o,cat,req);
         stopRepo.deleteByOfferingId(id);
+        stopRepo.flush();          // force the DELETE to run before the new INSERTs
         saveStops(id,stops);
         return toResponse(o);
     }

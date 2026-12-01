@@ -28,9 +28,9 @@ public class VenueController {
     public VenueResponse update(@PathVariable UUID id,@Valid  @RequestBody VenueRequest req){
         return service.update(id,req);
     }
-    @DeleteMapping
+    @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(UUID id){
+    public void delete(@PathVariable UUID id){
         service.delete(id);
     }
 }
